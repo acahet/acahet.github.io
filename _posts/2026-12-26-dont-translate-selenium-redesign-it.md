@@ -82,6 +82,60 @@ Each layer has a responsibility, and the spec imports the combined `test` and `e
 
 The distinction I was aiming for was simple: make it easy to write the next test without making that test the owner of the framework's infrastructure.
 
+## Setting the rules before the suite grew
+
+The structure only helps if people agree on how to use it. That agreement started in week one and built up over the first two months.
+
+Git hooks and linting were in the very first commit. They checked formatting, lint errors, file and identifier naming, and commit messages. Branch naming checks followed within days.
+
+This kept the code tidy. What it couldn't tell us was whether a test was well structured. A spec could pass every check and still contain raw selectors, hardcoded endpoints and a long flow that was hard to follow.
+
+### Agreeing what belongs where
+
+We needed a clear answer to a simple question: when I add something, where does it go?
+
+- **Spec:** the business flow in named `test.step()` blocks, with its test data and expected outcomes. No raw selectors, hardcoded endpoints or repeated UI labels.
+- **Page object:** the locators, actions and page class described earlier, reached through `page.do.x()` and `page.check.y`.
+- **Shared code:** generic locators in a base page; endpoints, labels and timeouts in constants; setup in fixtures.
+
+Here is an **illustrative** spec that follows those rules, using generic names:
+
+```ts
+test('creates a customer', async ({ customerPage, customer }) => {
+  await test.step('Create the customer', async () => {
+    await customerPage.do.createCustomer(customer);
+  });
+
+  await test.step('Check the confirmation message', async () => {
+    await expect(customerPage.check.confirmation).toHaveText(labels.customerCreated);
+  });
+});
+```
+
+You can read the steps and understand what the test is for without knowing how the page is built.
+
+We didn't have all of this written down on day one. The rules went into the contributor docs first, then into AI instructions and a refactoring skill.
+
+### Where the hooks had gaps
+
+In month two, a teammate added a pre-commit check that blocked raw `getBy*` calls in staged spec and locator files. It pointed people to the shared generic methods instead.
+
+That covered one important rule. But while a hook can catch a forbidden call, it cannot easily judge whether a flow belongs in an Actions class, or whether a step is well named. Those questions need someone to read the code in context.
+
+### Bringing AI into code review
+
+Our first AI skill arrived the same week as that check. My reason for adding it was practical: I wanted to speed up review and catch what the hooks missed or were not strict enough to block. That was the intent; I am not claiming a measured improvement here. It complemented the hooks and human review, and replaced neither.
+
+It started as a single skill for refactoring specs: add `test.step()` blocks, use shared locators, move endpoints, selectors and labels out of specs, and extract repeated flows into Actions.
+
+As we used AI to refactor code to our guidelines, the file kept growing. About a week later I split it into a short entry point, one procedure per topic, examples and a quality checklist. Separate skills followed, including one for choosing locators and one for writing PR descriptions.
+
+Lessons from real refactors went back into the skill, so it changed along with our understanding of the rules.
+
+What I took from this is that hooks enforce what a machine can check, and AI helps with what needs context. Both only work once the team has agreed what good looks like.
+
+By then we could say what belonged in a spec, a page object or shared code. The repository layout did not yet make those boundaries obvious.
+
 ## Week six: restructure before the suite gets larger
 
 The first version had application code, configuration, fixtures, loaders and tests under one application folder, with helpers at the repository root. Page and test folders were mostly flat.
@@ -143,6 +197,8 @@ The earlier structure had optimized for uniformity rather than need. It imposed 
 The better rule was much simpler: **don't create a file per test until the test needs it.**
 
 That is the distinction I want to carry into the next framework. A good foundation makes the common path straightforward, but it doesn't force every case into the same shape. Sometimes the most useful architecture decision is to remove an abstraction you introduced yourself.
+
+Our standards had a similar lesson waiting. The AI instructions that helped us apply them kept growing, and that is where Part 2 begins.
 
 ---
 

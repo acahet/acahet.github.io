@@ -2,39 +2,89 @@
 layout: default
 section: home
 title: Senior SDET & Test Architecture
+description: "Anderson Cahet, Senior SDET in Apulia, Italy. Test architecture, Selenium-to-Playwright migration, AI-assisted QA and quality gates."
 ---
-<section class="hero">
+<section class="intro" aria-labelledby="intro-title">
+  <p class="eyebrow">Apulia, Italy · English, Italian, Portuguese</p>
+  <h1 id="intro-title">Anderson Cahet</h1>
+  <p class="headline">Senior SDET | Test Architecture &amp; Quality Engineering</p>
+  <p class="summary">I have 10+ years of experience in software quality. Today I build maintainable automation frameworks, modernize legacy test systems and set up quality checks that work across repositories.</p>
+  <p class="aim">I'm a Senior SDET growing towards a Test Architect role.</p>
+  <div class="intro-links">
+    <a class="button primary" href="{{ '/cv/' | relative_url }}">View CV</a>
+    <a class="text-link" href="{{ '/architecture/' | relative_url }}">Read the architecture notes</a>
+    <div class="links"><a href="https://github.com/acahet">GitHub</a><a href="https://www.linkedin.com/in/andersoncahet/">LinkedIn</a></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="expertise">
+  <h2 id="expertise">Expertise</h2>
   <div>
-    <p class="eyebrow"><span class="status-dot"></span> Senior SDET · Apulia, Italy</p>
-    <h1>Anderson<br>Cahet<span class="accent">.</span></h1>
-    <p class="hero-role">Test architecture &amp; quality engineering</p>
-    <p class="lead">I build maintainable automation frameworks, modernize legacy test systems and help teams establish quality practices that scale beyond a single test suite.</p>
-    <div class="hero-actions"><a class="button primary" href="{{ '/architecture/' | relative_url }}">Explore architecture work <span aria-hidden="true">↗</span></a><a class="button secondary" href="{{ '/cv/' | relative_url }}">View CV</a></div>
-    <div class="links hero-links"><a href="https://github.com/acahet">GitHub ↗</a><a href="https://www.linkedin.com/in/andersoncahet/">LinkedIn ↗</a><span>EN / IT / PT</span></div>
-  </div>
-  <aside class="hero-note">
-    <p class="eyebrow">Current focus</p>
-    <h2>From writing tests<br>to designing systems.</h2>
-    <div class="focus-list">
-      <span><b>01</b> Test framework architecture</span>
-      <span><b>02</b> Selenium → Playwright modernization</span>
-      <span><b>03</b> AI-assisted quality engineering</span>
-      <span><b>04</b> Sonar quality gates &amp; CI/CD</span>
-    </div>
-    <p class="muted small">Building on 10+ years of quality engineering experience.</p>
-  </aside>
-</section>
-<section class="band">
-  <div class="section-heading"><h2>Architecture in practice</h2><a href="{{ '/architecture/' | relative_url }}">All case studies →</a></div>
-  <div class="card-grid">
-    <article class="card"><span class="category">MODERNIZATION</span><h3>Redesigning a legacy automation suite</h3><p>From Selenium to Playwright and TypeScript: layered fixtures, API setup and a domain-oriented structure.</p><a href="{{ '/blog/dont-translate-selenium-redesign-it/' | relative_url }}">Read the migration story →</a></article>
-    <article class="card"><span class="category">REUSABLE SYSTEMS</span><h3>Framework foundations, reused</h3><p>Migration lessons led to a boilerplate applied to two additional projects and an open-source QA harness.</p><a href="{{ '/projects/' | relative_url }}">Explore the boilerplate →</a></article>
-    <article class="card"><span class="category">QUALITY GOVERNANCE</span><h3>Quality gates across repositories</h3><p>Setting up Sonar quality gates for frontend, backend and multi-module repositories.</p><a href="{{ '/architecture/#quality-gates' | relative_url }}">Explore quality gates →</a></article>
+    <ul class="ruled">
+      <li><h3>Test framework architecture</h3><p>Layered fixtures, page objects that separate locators from actions, and API setup where the browser adds nothing.</p></li>
+      <li><h3>AI-assisted QA with deterministic checks</h3><p>Reusable AI skills help write tests; automated checks and human review decide what gets merged.</p></li>
+      <li><h3>Quality gates</h3><p>Sonar quality gates across frontend, backend and multi-module repositories.</p></li>
+      <li><h3>RFCs and engineering standards</h3><p>Technical RFCs, shared code review standards and coordination across teams.</p></li>
+    </ul>
+    <a class="more" href="{{ '/architecture/' | relative_url }}">All case studies<span aria-hidden="true"> →</span></a>
   </div>
 </section>
-<section class="band reading">
-  <div class="section-heading"><h2>Engineering journal</h2><a href="{{ '/blog/' | relative_url }}">All articles →</a></div>
-  {% for post in site.posts limit:3 %}
-  <article class="post-row"><div class="post-date">{{ post.date | date: "%d %b %Y" }}</div><div><p class="category">{{ post.series }} · Part {{ post.part }}</p><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p></div><a class="row-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a></article>
-  {% endfor %}
+
+<section class="band" aria-labelledby="achievements">
+  <h2 id="achievements">Selected achievements</h2>
+  <ul class="ruled">
+    <li><h3>Selenium to Playwright</h3><div><p>Built most of the foundation for a new Playwright and TypeScript framework, starting from a legacy suite of roughly 90 tests. The team grew it to 195 specs by month five.</p><a class="more" href="{{ '/blog/dont-translate-selenium-redesign-it/' | relative_url }}">Read the migration story<span aria-hidden="true"> →</span></a></div></li>
+    <li><h3>Two more projects</h3><p>Applied the same framework foundations to two additional projects.</p></li>
+    <li><h3>20% less flakiness</h3><p>Refactored tests and added Slack-integrated reporting at MioDottore.</p></li>
+    <li><h3>25% faster resolution</h3><p>Improved error reporting at MioDottore, which cut issue resolution time.</p></li>
+  </ul>
+</section>
+
+<section class="band os" aria-labelledby="open-source">
+  <h2 id="open-source">Open source</h2>
+  <div class="panel">
+    <h3>playwright-boilerplate</h3>
+    <p>A reusable Playwright and TypeScript template with composed fixtures, page objects and AI workflows. Hooks and pre-commit gates catch convention violations, and a person approves the test plan before any test is written.</p>
+    <ol class="steps">
+      <li>Test plan</li>
+      <li>Human review</li>
+      <li>Write tests</li>
+      <li>Verify</li>
+      <li>Commit</li>
+    </ol>
+    <p class="meta">TypeScript · MIT licence</p>
+    <a class="more" href="https://github.com/acahet/playwright-boilerplate">View on GitHub<span aria-hidden="true"> ↗</span></a>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="experience">
+  <h2 id="experience">Experience</h2>
+  <div>
+    <ol class="ruled">
+      {% for job in site.data.cv.experience %}
+      <li><span class="meta">{{ job.dates }}</span><div><h3>{{ job.company }}</h3><p class="role">{{ job.role }}</p><p>{{ job.highlights | first }}</p></div></li>
+      {% endfor %}
+    </ol>
+    <a class="more" href="{{ '/cv/' | relative_url }}">Full CV<span aria-hidden="true"> →</span></a>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="articles">
+  <h2 id="articles">Latest articles</h2>
+  <div>
+    <ul class="ruled titles">
+      {% for post in site.posts limit:3 %}
+      <li><time class="meta" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d %b %Y" }}</time><div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p></div></li>
+      {% endfor %}
+    </ul>
+    <a class="more" href="{{ '/blog/' | relative_url }}">All articles<span aria-hidden="true"> →</span></a>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="elsewhere">
+  <h2 id="elsewhere">Elsewhere</h2>
+  <ul class="ruled elsewhere">
+    <li><a href="https://github.com/acahet">GitHub</a><p>Code and open-source work</p></li>
+    <li><a href="https://www.linkedin.com/in/andersoncahet/">LinkedIn</a><p>Professional profile</p></li>
+  </ul>
 </section>

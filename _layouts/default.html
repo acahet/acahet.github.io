@@ -7,9 +7,17 @@
   <meta name="color-scheme" content="light dark">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <meta name="theme-color" content="#fbfcfa">
+  <link rel="preload" href="{{ '/assets/fonts/inter-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (_) {}
+    (function (root, meta) {
+      function sync() { meta.content = root.dataset.theme === 'dark' ? '#0f1613' : '#fbfcfa'; }
+      sync();
+      new MutationObserver(sync).observe(root, { attributeFilter: ['data-theme'] });
+    })(document.documentElement, document.querySelector('meta[name="theme-color"]'));
   </script>
   <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
 </head>
@@ -29,12 +37,12 @@
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
     </div>
   </header>
-  <main id="main" class="shell main">{{ content }}</main>
+  <main id="main" class="shell main" tabindex="-1">{{ content }}</main>
   <footer class="site-footer">
     <div class="shell footer-inner">
       <span>© {{ site.time | date: '%Y' }} Anderson Cahet</span>
       <span>Built for the open web. Hosted on GitHub Pages.</span>
-      <div class="links"><a href="https://github.com/acahet">GitHub ↗</a><a href="https://www.linkedin.com/in/andersoncahet/">LinkedIn ↗</a></div>
+      <div class="links"><a href="https://github.com/acahet">GitHub<span aria-hidden="true"> ↗</span></a><a href="https://www.linkedin.com/in/andersoncahet/">LinkedIn<span aria-hidden="true"> ↗</span></a></div>
     </div>
   </footer>
 </body>
