@@ -39,7 +39,7 @@ Generic locators shared across features lived in a base page instead of being re
 This is an illustrative, generic example of what that separation looks like, not code from the company repository:
 
 ```ts
-await customerPage.do.createCustomer();
+await customerPage.do.createCustomer(customer);
 await expect(customerPage.check.confirmation).toBeVisible();
 ```
 
@@ -86,9 +86,9 @@ The distinction I was aiming for was simple: make it easy to write the next test
 
 The structure only helps if people agree on how to use it. That agreement started in week one and built up over the first two months.
 
-Git hooks and linting were in the very first commit. They checked formatting, lint errors, file and identifier naming, and commit messages. Branch naming checks followed within days.
+The very first commit included Git hooks that checked formatting, linting (including naming rules), commit messages and branch names. The hooks were reworked within that first week, and the commit message check was removed.
 
-This kept the code tidy. What it couldn't tell us was whether a test was well structured. A spec could pass every check and still contain raw selectors, hardcoded endpoints and a long flow that was hard to follow.
+These checks kept the code tidy. What they couldn't tell us was whether a test was well structured. A spec could pass every check and still contain raw selectors, hardcoded endpoints and a long flow that was hard to follow.
 
 ### Agreeing what belongs where
 
@@ -114,31 +114,27 @@ test('creates a customer', async ({ customerPage, customer }) => {
 
 You can read the steps and understand what the test is for without knowing how the page is built.
 
-We didn't have all of this written down on day one. The rules went into the contributor docs first, then into AI instructions and a refactoring skill.
+We didn't have all of this written down on day one. The page object structure was documented in the first week, and in week five a contributor guide brought it together with the rest of the workflow. In week six, I expanded our AI instructions into development guidelines and added three Playwright agents: a planner, a generator and a healer.
 
-### Where the hooks had gaps
+### Refactoring to the guidelines
 
-In month two, a teammate added a pre-commit check that blocked raw `getBy*` calls in staged spec and locator files. It pointed people to the shared generic methods instead.
+The first skill came days later, in week seven. Its job was to take a flat, working spec and restructure it to our conventions: add `test.step()` blocks, use shared locators, move endpoints, selectors and labels out of the spec, and extract repeated flows into Actions.
 
-That covered one important rule. But while a hook can catch a forbidden call, it cannot easily judge whether a flow belongs in an Actions class, or whether a step is well named. Those questions need someone to read the code in context.
+It ended with a quality checklist, so each refactor was checked against the same list.
 
-### Bringing AI into code review
+Six days after that, a teammate added a pre-commit hook that blocked raw `getBy*` calls in staged spec and locator files. It pointed people to the shared generic methods instead.
 
-Our first AI skill arrived the same week as that check. My reason for adding it was practical: I wanted to speed up review and catch what the hooks missed or were not strict enough to block. That was the intent; I am not claiming a measured improvement here. It complemented the hooks and human review, and replaced neither.
+The two did different jobs. A hook can catch a forbidden call. It cannot easily judge whether a flow belongs in an Actions class, or whether a step is well named.
 
-It started as a single skill for refactoring specs: add `test.step()` blocks, use shared locators, move endpoints, selectors and labels out of specs, and extract repeated flows into Actions.
+Meanwhile, the skill file kept growing as we used it. The day after the hook arrived, I split it into a short entry point, one procedure per topic, examples and the quality checklist. Over the next few weeks, separate skills followed, including one for choosing locators and one for writing PR descriptions. Lessons from real refactors went back into the refactoring skill.
 
-As we used AI to refactor code to our guidelines, the file kept growing. About a week later I split it into a short entry point, one procedure per topic, examples and a quality checklist. Separate skills followed, including one for choosing locators and one for writing PR descriptions.
+What I took from this: hooks block what a machine can detect. The AI skill helped with the restructuring a simple rule can't do. Both depended on the team first writing down what good looks like.
 
-Lessons from real refactors went back into the skill, so it changed along with our understanding of the rules.
-
-What I took from this is that hooks enforce what a machine can check, and AI helps with what needs context. Both only work once the team has agreed what good looks like.
-
-By then we could say what belonged in a spec, a page object or shared code. The repository layout did not yet make those boundaries obvious.
+That is a short look ahead. Back in week six, we were writing down what belonged where, but the repository layout did not yet make those boundaries obvious.
 
 ## Week six: restructure before the suite gets larger
 
-The first version had application code, configuration, fixtures, loaders and tests under one application folder, with helpers at the repository root. Page and test folders were mostly flat.
+The first version had application code, configuration, fixtures, loaders and tests under one application folder, with helpers at the repository root. Page folders were mostly flat, and specs sat in feature folders under a generic parent.
 
 About six weeks into the migration, I made a significant change. The restructure affected about 260 files in one change and established a clearer division between the application-specific code and reusable infrastructure.
 
@@ -161,9 +157,9 @@ lib/
 
 *Illustrative structure with generic business domains.*
 
-With this organization, specs could be grouped by business domain, while fixtures, helpers and loaders had a clearer home under `lib/`.
+With this organization, business domains became the top level for UI specs, while fixtures, helpers and loaders had a clearer home under `lib/`.
 
-It was disruptive. Moving roughly 260 files in one change is not something I would recommend casually. At that point, the suite was around 50 specs rather than around 200. I made the decision early because the cost of moving everything was likely to increase as more contributors and domains were added.
+It was disruptive. Moving roughly 260 files in one change is not something I would recommend casually. At that point, the suite was about 60 specs rather than around 200. I made the decision early because the cost of moving everything was likely to increase as more contributors and domains were added.
 
 That doesn't mean every project should adopt this exact structure. The useful question is whether ownership boundaries are obvious: where does domain-specific behavior live, and where does reusable infrastructure live?
 
@@ -184,13 +180,13 @@ Reusability meant learning which decisions deserved a place in a shared foundati
 
 ## The turning point: the data-folder mistake
 
-The original idea was to use a data loader and give each test its own data folder. The v2 restructure reinforced that pattern by giving every test its own subfolder.
+The original idea was to use a data loader and give each test its own data folder. The v2 restructure kept that pattern and moved every test's subfolder into the new layout.
 
 It looked organized: every test had an obvious home for its data, and the file structure was predictable.
 
 The problem was that a lot of those files weren't doing anything useful. Some were empty. Some were unused. Others repeated the same shared values.
 
-We spent months three to five moving shared values out of per-test data files and into constants. By month five, we had made the individual dataset optional and removed more than 180 data files.
+We spent months three to five moving shared values out of per-test data files and into constants. In month five, we made the individual dataset optional, and within about a week more than 180 data files were gone, including every per-test file in the main dataset.
 
 The earlier structure had optimized for uniformity rather than need. It imposed a cost on every new test, whether that test actually needed its own dataset or not.
 
