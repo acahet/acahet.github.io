@@ -194,8 +194,8 @@ The better rule was much simpler: **don't create a file per test until the test 
 
 That is the distinction I want to carry into the next framework. A good foundation makes the common path straightforward, but it doesn't force every case into the same shape. Sometimes the most useful architecture decision is to remove an abstraction you introduced yourself.
 
-Our standards had a similar lesson waiting. The AI instructions that helped us apply them kept growing, and that is where Part 2 begins.
+With the foundation in place, the next job was growing the suite on top of it. That is where Part 2 picks up.
 
 ---
 
-*Next in Part 2: Our AI instructions grew faster than our ability to enforce them.*
+*Next in Part 2: Growing the migrated suite.*
