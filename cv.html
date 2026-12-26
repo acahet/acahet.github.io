@@ -1,0 +1,24 @@
+---
+layout: default
+title: Curriculum vitae
+section: cv
+permalink: /cv/
+---
+<header class="page-header"><p class="eyebrow">Professional profile</p><h1>Experience<span class="accent">.</span></h1><p class="lead">Senior SDET focused on test architecture, framework modernization and engineering quality.</p><button class="button secondary print-button" onclick="window.print()">Print / save as PDF</button></header>
+<div class="cv-grid">
+  <aside class="cv-side">
+    <h2>Core expertise</h2>
+    <div class="tags">{% for skill in site.data.cv.skills %}<span>{{ skill }}</span>{% endfor %}</div>
+    <h2>Education</h2>
+    {% for item in site.data.cv.education %}<div class="side-item"><strong>{{ item.program }}</strong><p>{{ item.institution }} · {{ item.year }}</p></div>{% endfor %}
+    <h2>Certification</h2><p>ISTQB Certified Tester — Foundation Level</p>
+    <h2>Languages</h2><p>English · Portuguese — native or bilingual<br>Italian — professional working proficiency</p>
+  </aside>
+  <div>
+    <div class="experience-list">
+      {% for job in site.data.cv.experience %}
+      <article class="job"><div class="job-top"><div><h2>{{ job.company }}</h2><p class="job-role">{{ job.role }}</p></div><span class="meta">{{ job.dates }}</span></div><ul>{% for point in job.highlights %}<li>{{ point }}</li>{% endfor %}</ul></article>
+      {% endfor %}
+    </div>
+  </div>
+</div>

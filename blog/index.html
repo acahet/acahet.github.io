@@ -1,0 +1,13 @@
+---
+layout: default
+title: Engineering journal
+section: blog
+---
+<header class="page-header"><p class="eyebrow">Learning in public</p><h1>Engineering journal<span class="accent">.</span></h1><p class="lead">Practical notes on test architecture, automation, modernization and the uncomfortable lessons that come with building systems.</p></header>
+<div class="journal">
+  <div class="section-heading"><h2>Articles</h2><span class="meta">{{ site.posts.size }} published</span></div>
+  {% for post in site.posts %}
+  <article class="post-row"><div class="post-date">{{ post.date | date: "%d %b %Y" }}</div><div><p class="category">{{ post.series }} · Part {{ post.part }}</p><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p></div><a class="row-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a></article>
+  {% endfor %}
+  <aside class="next-note"><p class="category">COMING NEXT</p><h3>Part 2 — AI instructions and enforcement</h3><p>“Our AI instructions grew faster than our ability to enforce them.”</p></aside>
+</div>

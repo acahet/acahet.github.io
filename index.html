@@ -1,0 +1,40 @@
+---
+layout: default
+section: home
+title: Senior SDET & Test Architecture
+---
+<section class="hero">
+  <div>
+    <p class="eyebrow"><span class="status-dot"></span> Senior SDET · Apulia, Italy</p>
+    <h1>Anderson<br>Cahet<span class="accent">.</span></h1>
+    <p class="hero-role">Test architecture &amp; quality engineering</p>
+    <p class="lead">I build maintainable automation frameworks, modernize legacy test systems and help teams establish quality practices that scale beyond a single test suite.</p>
+    <div class="hero-actions"><a class="button primary" href="{{ '/architecture/' | relative_url }}">Explore architecture work <span aria-hidden="true">↗</span></a><a class="button secondary" href="{{ '/cv/' | relative_url }}">View CV</a></div>
+    <div class="links hero-links"><a href="https://github.com/acahet">GitHub ↗</a><a href="https://www.linkedin.com/in/andersoncahet/">LinkedIn ↗</a><span>EN / IT / PT</span></div>
+  </div>
+  <aside class="hero-note">
+    <p class="eyebrow">Current focus</p>
+    <h2>From writing tests<br>to designing systems.</h2>
+    <div class="focus-list">
+      <span><b>01</b> Test framework architecture</span>
+      <span><b>02</b> Selenium → Playwright modernization</span>
+      <span><b>03</b> AI-assisted quality engineering</span>
+      <span><b>04</b> Sonar quality gates &amp; CI/CD</span>
+    </div>
+    <p class="muted small">Building on 10+ years of quality engineering experience.</p>
+  </aside>
+</section>
+<section class="band">
+  <div class="section-heading"><h2>Architecture in practice</h2><a href="{{ '/architecture/' | relative_url }}">All case studies →</a></div>
+  <div class="card-grid">
+    <article class="card"><span class="category">MODERNIZATION</span><h3>Redesigning a legacy automation suite</h3><p>From Selenium to Playwright and TypeScript: layered fixtures, API setup and a domain-oriented structure.</p><a href="{{ '/blog/dont-translate-selenium-redesign-it/' | relative_url }}">Read the migration story →</a></article>
+    <article class="card"><span class="category">REUSABLE SYSTEMS</span><h3>Framework foundations, reused</h3><p>Migration lessons led to a boilerplate applied to two additional projects and an open-source QA harness.</p><a href="{{ '/projects/' | relative_url }}">Explore the boilerplate →</a></article>
+    <article class="card"><span class="category">QUALITY GOVERNANCE</span><h3>Quality gates across repositories</h3><p>Setting up Sonar quality gates for frontend, backend and multi-module repositories.</p><a href="{{ '/architecture/#quality-gates' | relative_url }}">Explore quality gates →</a></article>
+  </div>
+</section>
+<section class="band reading">
+  <div class="section-heading"><h2>Engineering journal</h2><a href="{{ '/blog/' | relative_url }}">All articles →</a></div>
+  {% for post in site.posts limit:3 %}
+  <article class="post-row"><div class="post-date">{{ post.date | date: "%d %b %Y" }}</div><div><p class="category">{{ post.series }} · Part {{ post.part }}</p><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p></div><a class="row-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">↗</a></article>
+  {% endfor %}
+</section>

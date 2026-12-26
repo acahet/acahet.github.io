@@ -1,0 +1,11 @@
+title: Anderson Cahet
+description: Senior SDET — test architecture, quality engineering and automation.
+url: "https://acahet.github.io"
+baseurl: ""
+markdown: kramdown
+permalink: /blog/:title/
+timezone: Europe/Rome
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

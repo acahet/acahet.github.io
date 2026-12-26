@@ -1,0 +1,68 @@
+skills:
+  - Playwright
+  - TypeScript / JavaScript
+  - Selenium
+  - UI & API testing
+  - Test framework design
+  - Layered fixtures
+  - Database validation
+  - GitHub Actions
+  - Sonar quality gates
+  - AI-assisted QA
+  - RFCs & technical leadership
+education:
+  - program: Bachelor’s in Computing Mobile & Networking
+    institution: National College of Ireland
+    year: 2011–2016
+  - program: Diploma in Predictive Data Analytics
+    institution: IBAT College Dublin
+    year: 2018
+  - program: React Nanodegree
+    institution: Udacity
+    year: 2020
+experience:
+  - company: Fincons Group
+    role: Senior Quality Assurance Automation Engineer
+    dates: Jan 2026 – Present
+    highlights:
+      - Lead Selenium-to-Playwright migration and build reusable fixtures, page objects, database validation and shared code review standards.
+      - Introduce AI-assisted test automation with reusable skills, automated checks and human review.
+      - Apply migration foundations to two additional projects and develop the open-source playwright-boilerplate.
+      - Set up Sonar quality gates across frontend, backend and multi-module repositories.
+      - Develop automated release checks and diagnostic reporting to distinguish known bugs from new regressions.
+  - company: MioDottore
+    role: Quality Assurance Automation Engineer
+    dates: Jul 2022 – Jun 2025
+    highlights:
+      - Built and maintained UI and API automation frameworks with Playwright and managed multi-repository release pipelines.
+      - Improved error reporting, reducing issue resolution time by 25%.
+      - Reduced test flakiness by 20% through refactoring and Slack-integrated reporting workflows.
+      - Consolidated shared methods into a custom package, migrated from Buddy to GitHub Actions and authored RFCs.
+  - company: CompuGroup Medical Italia Group
+    role: Senior QA Engineer
+    dates: Jul 2021 – Jul 2022
+    highlights:
+      - Automated UI and API testing with Nightwatch.js and Postman.
+      - Evaluated a Cypress migration with technical comparisons and a proof-of-concept branch.
+  - company: Workday
+    role: Senior Associate Quality Assurance Engineer / Scrum Master
+    dates: Sep 2019 – Jun 2021
+    highlights:
+      - Designed regression and acceptance scenarios, coordinated cross-team testing and introduced accessibility checks.
+      - Facilitated Scrum ceremonies from February 2020 to February 2021.
+  - company: IBM
+    role: QA Engineer
+    dates: Jul 2018 – Jul 2019
+    highlights:
+      - Designed and executed regression and functional tests; validated builds with VMs, SQL and SoapUI.
+      - Guided peers during pre-release cycles and reviewed specifications.
+  - company: Ryanair
+    role: QA Engineer
+    dates: Feb 2017 – Jun 2018
+    highlights:
+      - Designed BDD scenarios, tested desktop and mobile platforms and coordinated with an offshore QA team.
+  - company: Activision
+    role: Software QA Tester / Team Lead
+    dates: Mar 2012 – Aug 2016
+    highlights:
+      - Tested localized software, reported functional and language defects and led a team of Brazilian testers from August 2014.
