@@ -3,16 +3,16 @@ layout: default
 section: blog
 ---
 <article class="article">
-  <a class="back-link" href="{{ '/blog/' | relative_url }}">← Engineering journal</a>
+  <a class="back-link" href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">← </span>Engineering journal</a>
   <header class="article-header">
     <div class="meta">{{ page.series }} {% if page.part %}· Part {{ page.part }}{% endif %} · {{ page.date | date: "%b %d, %Y" }}</div>
     <h1>{{ page.title }}</h1>
     <p class="dek">{{ page.description }}</p>
     <div class="byline"><span class="avatar" aria-hidden="true">AC</span><div><strong>Anderson Cahet</strong><small>Senior SDET · Test architecture &amp; quality engineering</small></div></div>
   </header>
-  <div class="prose">{{ content }}</div>
+  <div class="prose">{{ content | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' }}</div>
   <div class="article-end">
-    <a href="{{ '/blog/' | relative_url }}">← All articles</a>
-    <a href="{{ '/architecture/' | relative_url }}">Architecture work →</a>
+    <a href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">← </span>All articles</a>
+    <a href="{{ '/architecture/' | relative_url }}">Architecture work<span aria-hidden="true"> →</span></a>
   </div>
 </article>
