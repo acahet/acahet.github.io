@@ -9,5 +9,4 @@ section: blog
   {% for post in site.posts %}
   <article class="post-row"><div class="post-date">{{ post.date | date: "%d %b %Y" }}</div><div><p class="category">{{ post.series }} · Part {{ post.part }}</p><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p></div><a class="row-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}"><span aria-hidden="true">↗</span></a></article>
   {% endfor %}
-  <aside class="next-note"><p class="category">COMING NEXT</p><h3>Part 2 — Growing the migrated suite</h3><p>What happened once the foundation was in place.</p></aside>
 </div>
