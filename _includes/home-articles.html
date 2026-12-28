@@ -1,0 +1,7 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign lang_posts = site.posts | where: "lang", page.lang -%}
+<ul class="ruled titles">
+  {% for post in lang_posts limit:3 %}
+  <li><time class="meta" datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include date.html date=post.date style="list" %}</time><div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p></div></li>
+  {% endfor %}
+</ul>

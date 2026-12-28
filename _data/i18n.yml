@@ -1,0 +1,138 @@
+# UI strings for every language. Keys: en, it, pt-BR.
+# Strings are output as HTML text (<span lang='en'> markup is allowed) except
+# *_attr strings, which go into attributes and must be plain text.
+# prefix: URL prefix of the language. en_attr: attribute added to English-only
+# text on translated pages (empty on the English site).
+en:
+  name: English
+  prefix: ""
+  en_attr: ""
+  site_description: "Senior SDET — test architecture, quality engineering and automation."
+  nav_home: Home
+  nav_cv: CV
+  nav_architecture: Architecture
+  nav_projects: Projects
+  nav_journal: Journal
+  skip: Skip to content
+  main_nav_label: Main navigation
+  lang_label: Language
+  theme_label: Switch color theme
+  theme_to_light: Switch to light theme
+  theme_to_dark: Switch to dark theme
+  footer_built: Built for the open web. Hosted on GitHub Pages.
+  post_back: Engineering journal
+  post_part: Part
+  post_end_all: All articles
+  post_end_arch: Architecture work
+  byline_role: "Senior SDET · Test architecture &amp; quality engineering"
+  series:
+    Selenium to Playwright: Selenium to Playwright
+  journal_eyebrow: Learning in public
+  journal_h1: Engineering journal
+  journal_lead: Practical notes on test architecture, automation, modernization and the uncomfortable lessons that come with building systems.
+  journal_articles: Articles
+  journal_published: published
+  journal_read: Read
+  cv_eyebrow: Professional profile
+  cv_h1: Experience
+  cv_lead: Senior SDET focused on test architecture, framework modernization and engineering quality.
+  cv_print: Print / save as PDF
+  cv_expertise: Core expertise
+  cv_education: Education
+  cv_certification: Certification
+  cv_certification_text: ISTQB Certified Tester — Foundation Level
+  cv_languages: Languages
+  cv_languages_text: "English · Portuguese — native or bilingual<br>Italian — professional working proficiency"
+  cv_projects: Projects
+  present: Present
+  date_post: "%b %d, %Y"
+  date_list: "%d %b %Y"
+  months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+it:
+  name: Italiano
+  prefix: /it
+  en_attr: ' lang="en"'
+  site_description: "<span lang='en'>Senior SDET</span>: architettura dei test, qualità del software e automazione."
+  nav_home: Home
+  nav_cv: CV
+  nav_architecture: Architettura
+  nav_projects: Progetti
+  nav_journal: Diario
+  skip: Vai al contenuto
+  main_nav_label: Navigazione principale
+  lang_label: Lingua
+  theme_label: Cambia tema colore
+  theme_to_light: Passa al tema chiaro
+  theme_to_dark: Passa al tema scuro
+  footer_built: "Pensato per il web aperto. Ospitato su <span lang='en'>GitHub Pages</span>."
+  post_back: Diario di ingegneria
+  post_part: Parte
+  post_end_all: Tutti gli articoli
+  post_end_arch: Il lavoro sull'architettura
+  byline_role: "<span lang='en'>Senior SDET</span> · architettura dei test e ingegneria della qualità"
+  series:
+    Selenium to Playwright: "Da <span lang='en'>Selenium</span> a <span lang='en'>Playwright</span>"
+  journal_eyebrow: Imparare in pubblico
+  journal_h1: Diario di ingegneria
+  journal_lead: Appunti pratici su architettura dei test, automazione, modernizzazione e sulle lezioni scomode che si imparano costruendo sistemi.
+  journal_articles: Articoli
+  journal_published: pubblicati
+  journal_read: Leggi
+  cv_eyebrow: Profilo professionale
+  cv_h1: Esperienza
+  cv_lead: "<span lang='en'>Senior SDET</span>: mi occupo di architettura dei test, modernizzazione dei <span lang='en'>framework</span> e qualità del software."
+  cv_print: Stampa / salva come PDF
+  cv_expertise: Competenze principali
+  cv_education: Formazione
+  cv_certification: Certificazione
+  cv_certification_text: "<span lang='en'>ISTQB Certified Tester — Foundation Level</span>"
+  cv_languages: Lingue
+  cv_languages_text: "Inglese · Portoghese — madrelingua o bilingue<br>Italiano — competenza professionale"
+  cv_projects: Progetti
+  present: presente
+  date_fmt: "%d %m %y"
+  months: [gen, feb, mar, apr, mag, giu, lug, ago, set, ott, nov, dic]
+pt-BR:
+  name: Português
+  prefix: /pt-br
+  en_attr: ' lang="en"'
+  site_description: "<span lang='en'>Senior SDET</span>: arquitetura de testes, engenharia de qualidade e automação."
+  nav_home: Início
+  nav_cv: CV
+  nav_architecture: Arquitetura
+  nav_projects: Projetos
+  nav_journal: Diário
+  skip: Ir para o conteúdo
+  main_nav_label: Navegação principal
+  lang_label: Idioma
+  theme_label: Alternar tema de cores
+  theme_to_light: Mudar para o tema claro
+  theme_to_dark: Mudar para o tema escuro
+  footer_built: "Feito para a web aberta. Hospedado no <span lang='en'>GitHub Pages</span>."
+  post_back: Diário de engenharia
+  post_part: Parte
+  post_end_all: Todos os artigos
+  post_end_arch: Trabalho de arquitetura
+  byline_role: "<span lang='en'>Senior SDET</span> · arquitetura de testes e engenharia de qualidade"
+  series:
+    Selenium to Playwright: "Do <span lang='en'>Selenium</span> ao <span lang='en'>Playwright</span>"
+  journal_eyebrow: Aprendendo em público
+  journal_h1: Diário de engenharia
+  journal_lead: Notas práticas sobre arquitetura de testes, automação, modernização e as lições desconfortáveis que aparecem ao construir sistemas.
+  journal_articles: Artigos
+  journal_published: publicados
+  journal_read: Leia
+  cv_eyebrow: Perfil profissional
+  cv_h1: Experiência
+  cv_lead: "<span lang='en'>Senior SDET</span> com foco em arquitetura de testes, modernização de <span lang='en'>frameworks</span> e qualidade de engenharia."
+  cv_print: Imprimir / salvar como PDF
+  cv_expertise: Principais competências
+  cv_education: Formação
+  cv_certification: Certificação
+  cv_certification_text: "<span lang='en'>ISTQB Certified Tester — Foundation Level</span>"
+  cv_languages: Idiomas
+  cv_languages_text: "Inglês · Português — nativo ou bilíngue<br>Italiano — proficiência profissional"
+  cv_projects: Projetos
+  present: atual
+  date_fmt: "%d de %m de %y"
+  months: [jan., fev., mar., abr., mai., jun., jul., ago., set., out., nov., dez.]

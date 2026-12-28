@@ -1,0 +1,83 @@
+---
+layout: default
+section: home
+title: "<span lang='en'>Senior SDET</span> e architettura dei test"
+description: "Anderson Cahet, <span lang='en'>Senior SDET</span> in Puglia. Architettura dei test, migrazione da <span lang='en'>Selenium</span> a <span lang='en'>Playwright</span>, QA assistito dall'AI e <span lang='en'>quality gate</span>."
+permalink: /it/
+---
+<section class="intro" aria-labelledby="intro-title">
+  <p class="eyebrow">Puglia, Italia · inglese, italiano, portoghese</p>
+  <h1 id="intro-title">Anderson Cahet</h1>
+  <p class="headline"><span lang="en">Senior SDET</span> | Architettura dei test e ingegneria della qualità</p>
+  <p class="summary">Ho oltre 10 anni di esperienza nella qualità del software. Oggi costruisco <span lang="en">framework</span> di automazione facili da mantenere, rinnovo sistemi di test datati e creo controlli di qualità che funzionano su più <span lang="en">repository</span>.</p>
+  <p class="aim">Sono <span lang="en">Senior SDET</span> e sto crescendo verso il ruolo di <span lang="en">Test Architect</span>.</p>
+  <div class="intro-links">
+    <a class="button primary" href="{{ '/it/cv/' | relative_url }}">Vedi il CV</a>
+    <a class="text-link" href="{{ '/it/architecture/' | relative_url }}">Leggi le note sull'architettura</a>
+    <div class="links"><a lang="en" href="https://github.com/acahet">GitHub</a><a lang="en" href="https://www.linkedin.com/in/andersoncahet/">LinkedIn</a></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="expertise">
+  <h2 id="expertise">Competenze</h2>
+  <div>
+    <ul class="ruled">
+      <li><h3>Architettura di <span lang="en">framework</span> di test</h3><p><span lang="en">Fixture</span> a livelli, <span lang="en">Page Object</span> che separano i selettori dalle azioni e preparazione dei dati via API quando il browser non serve.</p></li>
+      <li><h3>QA assistito dall'AI con controlli deterministici</h3><p>Alcune <span lang="en">skill</span> riutilizzabili per l'AI aiutano a scrivere i test; sono i controlli automatici e la revisione di una persona a decidere cosa viene integrato.</p></li>
+      <li><h3><span lang="en">Quality gate</span></h3><p><span lang="en">Quality gate</span> <span lang="en">Sonar</span> su <span lang="en">repository</span> <span lang="en">frontend</span>, <span lang="en">backend</span> e multi-modulo.</p></li>
+      <li><h3>RFC e standard di ingegneria</h3><p>RFC tecniche, standard condivisi per la <span lang="en">code review</span> e coordinamento tra più team.</p></li>
+    </ul>
+    <a class="more" href="{{ '/it/architecture/' | relative_url }}">Tutti i casi di studio<span aria-hidden="true"> →</span></a>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="achievements">
+  <h2 id="achievements">Risultati principali</h2>
+  <ul class="ruled">
+    <li><h3><span lang="en">Selenium</span> → <span lang="en">Playwright</span></h3><div><p>Ho costruito la maggior parte delle fondamenta di un nuovo <span lang="en">framework</span> con <span lang="en">Playwright</span> e <span lang="en">TypeScript</span>, partendo da una suite datata di circa 90 test. Il team l'ha portata a 195 <span lang="en">spec</span> entro il quinto mese.</p><a class="more" href="{{ '/it/blog/dont-translate-selenium-redesign-it/' | relative_url }}">Leggi la storia della migrazione<span aria-hidden="true"> →</span></a></div></li>
+    <li><h3>Altri due progetti</h3><p>Ho applicato le stesse fondamenta del <span lang="en">framework</span> ad altri due progetti.</p></li>
+    <li><h3>Instabilità dei test ridotta del 20%</h3><p>Ho rivisto i test e aggiunto report integrati con <span lang="en">Slack</span> in MioDottore.</p></li>
+    <li><h3>Risoluzione più veloce del 25%</h3><p>In MioDottore ho migliorato la segnalazione degli errori, riducendo i tempi di risoluzione dei problemi.</p></li>
+  </ul>
+</section>
+
+<section class="band os" aria-labelledby="open-source">
+  <h2 id="open-source"><span lang="en">Open source</span></h2>
+  <div class="panel">
+    <h3 lang="en">playwright-boilerplate</h3>
+    <p>Un modello riutilizzabile con <span lang="en">Playwright</span> e <span lang="en">TypeScript</span>, con <span lang="en">fixture</span> composte, <span lang="en">Page Object</span> e flussi di lavoro con l'AI. <span lang="en">Hook</span> e controlli prima del <span lang="en">commit</span> intercettano le violazioni delle convenzioni, e una persona approva il piano di test prima che venga scritto qualsiasi test.</p>
+    <ol class="steps">
+      <li>Piano di test</li>
+      <li>Revisione umana</li>
+      <li>Scrittura dei test</li>
+      <li>Verifica</li>
+      <li><span lang="en">Commit</span></li>
+    </ol>
+    <p class="meta"><span lang="en">TypeScript</span> · licenza MIT</p>
+    <a class="more" href="https://github.com/acahet/playwright-boilerplate">Vedi su <span lang="en">GitHub</span><span aria-hidden="true"> ↗</span></a>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="experience">
+  <h2 id="experience">Esperienza</h2>
+  <div>
+    {% include home-experience.html %}
+    <a class="more" href="{{ '/it/cv/' | relative_url }}">CV completo<span aria-hidden="true"> →</span></a>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="articles">
+  <h2 id="articles">Ultimi articoli</h2>
+  <div>
+    {% include home-articles.html %}
+    <a class="more" href="{{ '/it/blog/' | relative_url }}">Tutti gli articoli<span aria-hidden="true"> →</span></a>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="elsewhere">
+  <h2 id="elsewhere">Altrove</h2>
+  <ul class="ruled elsewhere">
+    <li><a lang="en" href="https://github.com/acahet">GitHub</a><p>Codice e lavoro <span lang="en">open source</span></p></li>
+    <li><a lang="en" href="https://www.linkedin.com/in/andersoncahet/">LinkedIn</a><p>Profilo professionale</p></li>
+  </ul>
+</section>

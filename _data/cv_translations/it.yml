@@ -1,0 +1,44 @@
+skills:
+  - "<span lang='en'>Playwright</span>"
+  - "<span lang='en'>TypeScript</span> / <span lang='en'>JavaScript</span>"
+  - "<span lang='en'>Selenium</span>"
+  - "Test di UI e API"
+  - "Progettazione di <span lang='en'>framework</span> di test"
+  - "<span lang='en'>Fixture</span> a livelli"
+  - "Validazione dei <span lang='en'>database</span>"
+  - "<span lang='en'>GitHub Actions</span>"
+  - "<span lang='en'>Quality gate</span> <span lang='en'>Sonar</span>"
+  - "QA assistito dall'AI"
+  - "RFC e leadership tecnica"
+experience:
+  fincons:
+    - "Guido la migrazione da <span lang='en'>Selenium</span> a <span lang='en'>Playwright</span> e costruisco <span lang='en'>fixture</span> riutilizzabili, <span lang='en'>Page Object</span>, validazione dei <span lang='en'>database</span> e standard condivisi per la <span lang='en'>code review</span>."
+    - "Introduco l'automazione dei test assistita dall'AI, con <span lang='en'>skill</span> riutilizzabili, controlli automatici e revisione umana."
+    - "Applico le fondamenta della migrazione ad altri due progetti e sviluppo il progetto <span lang='en'>open source</span> <span lang='en'>playwright-boilerplate</span>."
+    - "Configuro i <span lang='en'>quality gate</span> <span lang='en'>Sonar</span> su <span lang='en'>repository</span> <span lang='en'>frontend</span>, <span lang='en'>backend</span> e multi-modulo."
+    - "Sviluppo controlli automatici sui rilasci e report diagnostici per distinguere i bug noti dalle nuove regressioni."
+  miodottore:
+    - "Ho costruito e mantenuto <span lang='en'>framework</span> di automazione per UI e API con <span lang='en'>Playwright</span> e gestito <span lang='en'>pipeline</span> di rilascio su più <span lang='en'>repository</span>."
+    - "Ho migliorato la segnalazione degli errori, riducendo del 25% i tempi di risoluzione dei problemi."
+    - "Ho ridotto del 20% l'instabilità dei test (<span lang='en'>flakiness</span>) con il <span lang='en'>refactoring</span> e con flussi di report integrati con <span lang='en'>Slack</span>."
+    - "Ho riunito i metodi condivisi in un pacchetto personalizzato, ho sostituito <span lang='en'>Buddy</span> con <span lang='en'>GitHub Actions</span> e ho scritto RFC."
+  compugroup:
+    - "Ho automatizzato i test di UI e API con <span lang='en'>Nightwatch.js</span> e <span lang='en'>Postman</span>."
+    - "Ho valutato una migrazione a <span lang='en'>Cypress</span> con confronti tecnici e un <span lang='en'>branch</span> di prova di fattibilità."
+  workday:
+    - "Ho progettato scenari di regressione e di accettazione, coordinato i test tra più team e introdotto controlli di accessibilità."
+    - "Ho facilitato le cerimonie <span lang='en'>Scrum</span> da febbraio 2020 a febbraio 2021."
+  ibm:
+    - "Ho progettato ed eseguito test di regressione e funzionali; ho validato le <span lang='en'>build</span> con VM, SQL e <span lang='en'>SoapUI</span>."
+    - "Ho affiancato i colleghi nei cicli di pre-rilascio e rivisto le specifiche."
+  ryanair:
+    - "Ho progettato scenari BDD, testato piattaforme desktop e <span lang='en'>mobile</span> e collaborato al coordinamento con un team QA <span lang='en'>offshore</span>."
+  activision:
+    - "Ho testato software localizzato, segnalato difetti funzionali e linguistici e guidato un team di tester brasiliani da agosto 2014."
+projects:
+  qa-interview-academy:
+    role: "Progetto personale"
+    highlights:
+      - "Ho creato un sito gratuito per esercitarsi ai colloqui, pensato per chi fa QA, con 979 domande su 12 argomenti e 5 livelli."
+      - "L'ho ampliato partendo dalle domande sull'automazione con <span lang='en'>Playwright</span> fino a quiz, <span lang='en'>flashcard</span>, un piano di studio di 60 giorni, <span lang='en'>Bug Hunter</span> e audio con lettura ad alta voce."
+      - "Ho aggiunto impostazioni per dimensione del testo, spaziatura, contrasto elevato e riduzione delle animazioni."
