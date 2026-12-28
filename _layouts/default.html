@@ -30,6 +30,7 @@
     })(document.documentElement, document.querySelector('meta[name="theme-color"]'));
   </script>
   <script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/lang-menu.js' | relative_url }}" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">{{ t.skip }}</a>
@@ -45,9 +46,14 @@
         <a href="{{ lang_prefix | append: '/blog/' | relative_url }}" {% if section == 'blog' %}aria-current="page"{% endif %}>{{ t.nav_journal }}</a>
       </nav>
       <nav class="lang-nav" aria-label="{{ t.lang_label | escape }}">
-        {%- for code in site.data.i18n %}
-        <a href="{{ code[1].prefix | append: base_path | relative_url }}" lang="{{ code[0] }}" hreflang="{{ code[0] }}"{% if code[0] == page.lang %} aria-current="true"{% endif %}>{{ code[1].name }}</a>
-        {%- endfor %}
+        <details class="lang-menu">
+          <summary><img src="{{ t.flag | relative_url }}" alt="" width="20" height="15"><span class="visually-hidden">{{ t.lang_label }}: </span><span class="lang-name">{{ t.name }}</span><span class="chevron" aria-hidden="true"></span></summary>
+          <ul>
+            {%- for code in site.data.i18n %}
+            <li><a href="{{ code[1].prefix | append: base_path | relative_url }}" lang="{{ code[0] }}" hreflang="{{ code[0] }}"{% if code[0] == page.lang %} aria-current="true"{% endif %}><img src="{{ code[1].flag | relative_url }}" alt="" width="20" height="15">{{ code[1].name }}</a></li>
+            {%- endfor %}
+          </ul>
+        </details>
       </nav>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="{{ t.theme_label | escape }}" title="{{ t.theme_label | escape }}" data-label-light="{{ t.theme_to_light | escape }}" data-label-dark="{{ t.theme_to_dark | escape }}">◐</button>
     </div>
