@@ -60,11 +60,7 @@ description: "Anderson Cahet, Senior SDET in Apulia, Italy. Test architecture, S
 <section class="band" aria-labelledby="experience">
   <h2 id="experience">Experience</h2>
   <div>
-    <ol class="ruled">
-      {% for job in site.data.cv.experience %}
-      <li><span class="meta">{{ job.dates }}</span><div><h3>{{ job.company }}</h3><p class="role">{{ job.role }}</p><p>{{ job.highlights | first }}</p></div></li>
-      {% endfor %}
-    </ol>
+    {% include home-experience.html %}
     <a class="more" href="{{ '/cv/' | relative_url }}">Full CV<span aria-hidden="true"> →</span></a>
   </div>
 </section>
@@ -72,11 +68,7 @@ description: "Anderson Cahet, Senior SDET in Apulia, Italy. Test architecture, S
 <section class="band" aria-labelledby="articles">
   <h2 id="articles">Latest articles</h2>
   <div>
-    <ul class="ruled titles">
-      {% for post in site.posts limit:3 %}
-      <li><time class="meta" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d %b %Y" }}</time><div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p></div></li>
-      {% endfor %}
-    </ul>
+    {% include home-articles.html %}
     <a class="more" href="{{ '/blog/' | relative_url }}">All articles<span aria-hidden="true"> →</span></a>
   </div>
 </section>

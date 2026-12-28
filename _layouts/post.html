@@ -2,17 +2,28 @@
 layout: default
 section: blog
 ---
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign lang_prefix = t.prefix -%}
+{%- if page.lang == "en" -%}
+{%- assign body = content | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' -%}
+{%- else -%}
+{%- assign body = content | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0" lang="en" translate="no">' | replace: '<code>', '<code lang="en" translate="no">' | replace: '<code class="', '<code lang="en" translate="no" class="' -%}
+{%- endif -%}
+{%- capture meta_line -%}
+{%- if page.series -%}{{ t.series[page.series] | default: page.series }}{% if page.part %} · {{ t.post_part }} {{ page.part }}{% endif %} · {% endif -%}
+{%- include date.html date=page.date style="post" -%}
+{%- endcapture -%}
 <article class="article">
-  <a class="back-link" href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">← </span>Engineering journal</a>
+  <a class="back-link" href="{{ lang_prefix | append: '/blog/' | relative_url }}"><span aria-hidden="true">← </span>{{ t.post_back }}</a>
   <header class="article-header">
-    <div class="meta">{{ page.series }} {% if page.part %}· Part {{ page.part }}{% endif %} · {{ page.date | date: "%b %d, %Y" }}</div>
+    <div class="meta">{{ meta_line }}</div>
     <h1>{{ page.title }}</h1>
     <p class="dek">{{ page.description }}</p>
-    <div class="byline"><span class="avatar" aria-hidden="true">AC</span><div><strong>Anderson Cahet</strong><small>Senior SDET · Test architecture &amp; quality engineering</small></div></div>
+    <div class="byline"><span class="avatar" aria-hidden="true">AC</span><div><strong>Anderson Cahet</strong><small>{{ t.byline_role }}</small></div></div>
   </header>
-  <div class="prose">{{ content | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' }}</div>
+  <div class="prose">{{ body }}</div>
   <div class="article-end">
-    <a href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">← </span>All articles</a>
-    <a href="{{ '/architecture/' | relative_url }}">Architecture work<span aria-hidden="true"> →</span></a>
+    <a href="{{ lang_prefix | append: '/blog/' | relative_url }}"><span aria-hidden="true">← </span>{{ t.post_end_all }}</a>
+    <a href="{{ lang_prefix | append: '/architecture/' | relative_url }}">{{ t.post_end_arch }}<span aria-hidden="true"> →</span></a>
   </div>
 </article>

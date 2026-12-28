@@ -1,0 +1,8 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+<ol class="ruled">
+  {% for job in site.data.cv.experience %}
+  {%- assign tr = site.data.cv_translations[page.lang].experience[job.id] -%}
+  {%- if page.lang == "en" or tr == nil -%}{%- assign first = job.highlights | first -%}{%- else -%}{%- assign first = tr | first -%}{%- endif %}
+  <li><span class="meta">{% include job-dates.html dates=job.dates %}</span><div><h3{% if job.id == "miodottore" and page.lang != "it" %} lang="it"{% endif %}>{{ job.company }}</h3><p class="role"{{ t.en_attr }}>{{ job.role }}</p><p>{{ first }}</p></div></li>
+  {% endfor %}
+</ol>

@@ -1,0 +1,17 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- if page.lang == "en" -%}{{ include.dates }}{%- else -%}
+{%- assign en_months = site.data.i18n.en.months -%}
+{%- assign parts = include.dates | split: " – " -%}
+{%- capture out -%}
+{%- for part in parts -%}
+{%- if forloop.index > 1 %} – {% endif -%}
+{%- if part == "Present" -%}{{ t.present }}{%- else -%}
+{%- assign bits = part | split: " " -%}
+{%- assign mname = bits[0] -%}
+{%- assign found = mname -%}
+{%- for em in en_months -%}{%- if em == mname -%}{%- assign found = t.months[forloop.index0] -%}{%- endif -%}{%- endfor -%}
+{{ found }} {{ bits[1] }}
+{%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}{{ out }}
+{%- endif -%}

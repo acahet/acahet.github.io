@@ -1,0 +1,9 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign lang_posts = site.posts | where: "lang", page.lang -%}
+<header class="page-header"><p class="eyebrow">{{ t.journal_eyebrow }}</p><h1>{{ t.journal_h1 }}<span class="accent">.</span></h1><p class="lead">{{ t.journal_lead }}</p></header>
+<div class="journal">
+  <div class="section-heading"><h2>{{ t.journal_articles }}</h2><span class="meta">{{ lang_posts.size }} {{ t.journal_published }}</span></div>
+  {% for post in lang_posts %}
+  <article class="post-row"><div class="post-date">{% include date.html date=post.date style="list" %}</div><div>{% if post.series %}<p class="category">{{ t.series[post.series] | default: post.series }}{% if post.part %} · {{ t.post_part }} {{ post.part }}{% endif %}</p>{% endif %}<h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p></div><a class="row-arrow" href="{{ post.url | relative_url }}" aria-label="{{ t.journal_read }} {{ post.title | strip_html | escape }}"><span aria-hidden="true">↗</span></a></article>
+  {% endfor %}
+</div>

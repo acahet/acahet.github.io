@@ -9,3 +9,26 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: en
+  - scope:
+      path: "it"
+    values:
+      lang: it
+  - scope:
+      path: "pt-br"
+    values:
+      lang: pt-BR
+  - scope:
+      path: "it/_posts"
+      type: posts
+    values:
+      permalink: /it/blog/:title/
+  - scope:
+      path: "pt-br/_posts"
+      type: posts
+    values:
+      permalink: /pt-br/blog/:title/
