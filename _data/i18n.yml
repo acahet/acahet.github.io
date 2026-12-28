@@ -5,6 +5,7 @@
 # text on translated pages (empty on the English site).
 en:
   name: English
+  flag: /assets/flags/en.svg
   prefix: ""
   en_attr: ""
   site_description: "Senior SDET — test architecture, quality engineering and automation."
@@ -50,6 +51,7 @@ en:
   months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
 it:
   name: Italiano
+  flag: /assets/flags/it.svg
   prefix: /it
   en_attr: ' lang="en"'
   site_description: "<span lang='en'>Senior SDET</span>: architettura dei test, qualità del software e automazione."
@@ -94,6 +96,7 @@ it:
   months: [gen, feb, mar, apr, mag, giu, lug, ago, set, ott, nov, dic]
 pt-BR:
   name: Português
+  flag: /assets/flags/pt-br.svg
   prefix: /pt-br
   en_attr: ' lang="en"'
   site_description: "<span lang='en'>Senior SDET</span>: arquitetura de testes, engenharia de qualidade e automação."
